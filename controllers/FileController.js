@@ -32,7 +32,7 @@ const uploadFile = async(req, res, next) => {
             createdBy: _id 
         });
         await fl.save();
-        res.status(200).json({code: 200, status:true, message: "File uploaded successfully", data: {uploadDetails}});
+        res.status(200).json({code: 200, status:true, message: "File uploaded successfully", data: {uploadDetails, _id: fl._id}});
     }catch(error){
         next(error);
     }

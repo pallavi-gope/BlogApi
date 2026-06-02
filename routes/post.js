@@ -9,7 +9,7 @@ const router = express.Router();
 router.post("/add", isAuth, isAdmin, addPostValidator, validate, PostController.addPost);
 router.put("/update/:id", isAuth, isAdmin, updatePostValidator, idValidator, validate, PostController.updatePost);
 router.delete("/delete/:id", isAuth, isAdmin, idValidator, validate, PostController.deletePost);
-router.get("/", isAuth, isAdmin, PostController.getPosts);
-router.get("/:id", isAuth, isAdmin, idValidator, validate, PostController.getPostById);
+router.get("/", isAuth, PostController.getPosts);
+router.get("/:id", isAuth, idValidator, validate, PostController.getPostById);
 
 module.exports = router;
